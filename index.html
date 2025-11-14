@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Orders RESTful API — Документация</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h2>Orders RESTful API</h2>
+
+  <div class="section">
+    Управление сущностью заказов (orders) через стандартизированные HTTP-запросы с защитой по API-ключу.<br>
+  </div>
+
+  <div class="section">
+    <b>1. Получение API-ключа</b><br>
+    - <a href="generate_key.php" target="_blank">Сгенерировать API-ключ</a> и сохранить его.<br>
+    - Ключ необходим для всех запросов к API: <code>X-API-Key: ваш_ключ</code> в заголовках.
+  </div>
+
+  <div class="section">
+    <b>2. Эндпоинты для работы с заказами:</b>
+    <ul>
+      <li><code>GET /orders</code> — получить все заказы</li>
+      <li><code>GET /orders/{id}</code>&nbsp;— получить заказ по id</li>
+      <li><code>POST /orders</code>&nbsp;— создать новый заказ<br>
+        <span style="color:#555;">JSON body: {"title":"...", "date":"YYYY-MM-DD HH:MM:SS", "location":"...",
+          "description":"..."}</span>
+      </li>
+      <li><code>PUT /orders/{id}</code>&nbsp;— обновить заказ<br>
+        <span style="color:#555;">JSON body аналогичен POST</span>
+      </li>
+      <li><code>DELETE /orders/{id}</code>&nbsp;— удалить заказ</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <b>3. Коды ответов:</b>
+    <ul>
+      <li><code>200 OK</code> — Успешные запросы</li>
+      <li><code>201 Created</code> — Создание новой записи</li>
+      <li><code>400 Bad Request</code> — Ошибка в параметрах запроса</li>
+      <li><code>401 Unauthorized</code> — Нет или неверный API-ключ</li>
+      <li><code>404 Not Found</code> — Запись не найдена</li>
+      <li><code>500 Internal Server Error</code> — Ошибка на сервере</li>
+    </ul>
+  </div>
+</body>
+
+</html>
